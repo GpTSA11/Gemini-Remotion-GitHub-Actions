@@ -1,4 +1,4 @@
-name: Render Arabic Demo
+name: Render Match Tent Story
 run-name: studio-${{ inputs.request_id || 'demo' }}
 on:
   push:
@@ -63,10 +63,11 @@ jobs:
           VIDEO_TOPIC: ${{ inputs.topic }}
           VIDEO_DURATION: ${{ inputs.duration }}
           VIDEO_STYLE: ${{ inputs.style }}
-          VOICE_PREFERENCE: ${{ inputs.voice }}
         run: npm run gemini
       - name: Validate scene data
         run: npm test
+      - name: Write story pack (script, Kling/Runway prompts, on-screen text, music)
+        run: node scripts/story-pack.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Render MP4
         env:
           VIDEO_ASPECT: ${{ inputs.aspect }}
@@ -82,5 +83,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: arabic-motion-video
-          path: out/video.mp4
+          path: |
+            out/video.mp4
+            out/story-pack.md
           retention-days: 7

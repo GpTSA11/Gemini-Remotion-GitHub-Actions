@@ -20,7 +20,7 @@
 
 تظهر الحزمة في صفحة ملخص التشغيل (Summary) وداخل Artifact مع الفيديو. يرسم Remotion صحراء وخيمة تُبنى عنصرًا عنصرًا مع كل مشهد، وكلمة مفتاحية كبيرة صفراء أو بيضاء، وسطر السرد أسفل الشاشة.
 
-النموذج الافتراضي `gemini-3.6-flash`. لتغييره أضف متغيرًا باسم `GEMINI_MODEL` في **Settings → Secrets and variables → Actions → Variables**.
+النموذج الافتراضي `gemini-3.8-flash`. لتغييره أضف متغيرًا باسم `GEMINI_MODEL` في **Settings → Secrets and variables → Actions → Variables**.
 
 ## الضمانات والحدود
 

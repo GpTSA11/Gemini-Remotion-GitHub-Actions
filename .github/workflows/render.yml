@@ -58,10 +58,11 @@ jobs:
       - name: Generate storyboard with Gemini when topic entered
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # gemini-2.5-flash is closed to new API keys (404). Override with a repo variable if needed.
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           VIDEO_TOPIC: ${{ inputs.topic }}
           VIDEO_DURATION: ${{ inputs.duration }}
           VIDEO_STYLE: ${{ inputs.style }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: npm run gemini
       - name: Validate scene data
         run: npm test

@@ -8,7 +8,7 @@ if (!process.env.GEMINI_API_KEY) throw Error('GEMINI_API_KEY secret is required 
 const duration = Number(process.env.VIDEO_DURATION) || 30;
 if (![15, 30, 60].includes(duration)) throw Error('VIDEO_DURATION must be 15, 30 or 60');
 const style = String(process.env.VIDEO_STYLE || 'auto');
-const model = process.env.GEMINI_MODEL?.trim() || 'gemini-3.6-flash';
+const model = process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash';
 const sceneCount = sceneCountFor(duration);
 
 const prompt = `أنت كاتب ومخرج لقصص فيديو قصيرة بأسلوب كرتوني ثلاثي الأبعاد سعودي ساخر، مطابق تماماً لأسلوب "خيمة المباريات".
